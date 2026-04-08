@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "dev:ml": "py -m uvicorn app:app --reload --host 0.0.0.0 --port 8000 --app-dir ml-service",
+    "dev:all": "concurrently -k -n WEB,ML -c cyan,magenta \"npm:dev\" \"npm:dev:ml\"",
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@gradio/client": "^2.1.0",
     "@tsparticles/all": "^3.9.1",
     "@tsparticles/engine": "^3.9.1",
     "@tsparticles/preset-snow": "^3.2.0",
@@ -32,6 +35,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "concurrently": "^9.2.1",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
     "tailwindcss": "^4",

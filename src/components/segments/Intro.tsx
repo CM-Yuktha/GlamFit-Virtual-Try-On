@@ -34,7 +34,7 @@ export function IntroDemo() {
                         <FaArrowCircleRight className="text-3xl" />
                     </button>
                 </Link>
-                <Link href="/tryon">
+                <Link href="/select">
                 <button className="flex gap-3 cursor-pointer text-white font-semibold bg-gradient-to-r from-gray-800 to-black px-7 py-[0.95rem] rounded-full border border-gray-600 hover:scale-105 duration-200 hover:text-white hover:border-gray-800 hover:from-purple-700 hover:to-red-600 z-10 text-2xl" >
                     Try Now
                 </button>

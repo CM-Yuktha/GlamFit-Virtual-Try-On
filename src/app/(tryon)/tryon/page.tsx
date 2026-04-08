@@ -1,14 +1,11 @@
 "use client";
-import SnowBackground from "@/components/backgrounds/snowbackground";
-import LoopGallery from "@/components/gallery/LoopGallery";
+import SnowBackground from "../../../components/backgrounds/snowbackground";
+import TryOnStudio from "../../../components/tryon/TryOnStudio";
 
-export default function TryOnPage(){
-    return(
-        <SnowBackground>
-            <div>
-              <LoopGallery />  
-            </div>
-
-        </SnowBackground>
-    )
+export default function TryOnPage() {
+  return (
+    <SnowBackground>
+      <TryOnStudio />
+    </SnowBackground>
+  );
 }

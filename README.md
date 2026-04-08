@@ -2,7 +2,19 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, install dependencies:
+
+```bash
+npm install
+```
+
+Run both the Next.js app and the ML service with one command:
+
+```bash
+npm run dev:all
+```
+
+Or run only the frontend server:
 
 ```bash
 npm run dev
@@ -15,6 +27,8 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+The ML service runs on [http://localhost:8000](http://localhost:8000).
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
