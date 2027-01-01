@@ -1,0 +1,7 @@
+.next
+.next-test
+node_modules
+venv
+.sfdx
+next-env.d.ts
+package-lock.json

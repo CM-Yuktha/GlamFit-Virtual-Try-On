@@ -1,127 +1,78 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import ElectricCard from "@/components/UI/ElecCard";
-import Particles, { initParticlesEngine } from "@tsparticles/react";
-import { loadSnowPreset } from "@tsparticles/preset-snow";
-import Link from "next/link";
-import { FaArrowCircleLeft } from "react-icons/fa";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { redirect } from "next/navigation";
+import { FiCheck, FiLock, FiLayers } from "react-icons/fi";
+import { AuthForm, type AuthMode } from "@/components/auth/AuthForm";
+import { getCurrentUser } from "@/lib/auth/server";
+import { safeDestination } from "@/lib/auth/redirect";
+import { getSupabaseConfig } from "@/lib/supabase/config";
 
+export const metadata: Metadata = { title: "Your account" };
 
-export default function LoginSignupPage() {
-  const [init, setInit] = useState(false);
-  const [isLogin, setIsLogin] = useState(true);
-
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      await loadSnowPreset(engine);
-    }).then(() => {
-      setInit(true);
-    });
-  }, []);
+export default async function LoginSignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const mode: AuthMode =
+    params.mode === "signup" ||
+    params.mode === "forgot" ||
+    params.mode === "update"
+      ? params.mode
+      : "login";
+  const next = safeDestination(params.next);
+  const user = await getCurrentUser();
+  if (user && (mode === "login" || mode === "signup")) redirect(next);
+  if (!user && mode === "update")
+    redirect("/loginsignup?mode=forgot&error=recovery");
 
   return (
-    <main className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden">
-      <div className="flex justify-center text-start md:flex-row gap-20 flex-row sm:flex-row">
-                      <Link href="/">
-                          <button className="  fixed top-38 left-150 flex gap-3 cursor-pointer text-white font-semibold bg-gradient-to-r from-gray-800 to-black px-4 py-[0.70rem] rounded-full border border-gray-600 hover:scale-105 duration-200 hover:border-gray-800 hover:from-red-700 hover:to-purple-600 z-10">
-                              <FaArrowCircleLeft className="text-3xl" />
-                          </button>
-                      </Link>
-                  </div>
-      {/* Snow particle background */}
-      {init && (
-        <Particles
-          id="tsparticles"
-          options={{
-            preset: "snow",
-            background: {
-              color: { value: "#191a1eff" },
-              opacity: 0,
-            },
-            fpsLimit: 120,
-            fullScreen: {
-              enable: true,
-              zIndex: 0,
-            },
-          }}
-        />
-      )}
-
-      {/* Overlay gradient */}
-      <div className="absolute pointer-events-none inset-0 bg-black [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
-
-      {/* ElectricCard */}
-      <section className="relative z-10 py-0">
-        <ElectricCard>
-          <div className="flex flex-col px-12 pt-12 pb-4 h-full">
-            <div className="relative px-4 py-2 text-2xl font-medium uppercase rounded-lg text-white/100 bg-white/0 backdrop-blur-md text-center">
-              {isLogin ? "Login" : "Sign Up"}
-            </div>
-
-            <form className="flex flex-col gap-4">
-              {!isLogin && (
-                <input
-                  type="text"
-                  placeholder="Full Name"
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 text-white placeholder-gray-400 border border-purple-500/50 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500 transition"
-                />
-              )}
-
-              <input
-                type="email"
-                placeholder="Email"
-                className="w-full px-4 py-3 rounded-lg bg-white/5 text-white placeholder-gray-400 border border-purple-500/50 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500 transition"
-              />
-              <input
-                type="password"
-                placeholder="Password"
-                className="w-full px-4 py-3 rounded-lg bg-white/5 text-white placeholder-gray-400 border border-purple-500/50 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500 transition"
-              />
-              {!isLogin && (
-                <input
-                  type="password"
-                  placeholder="Confirm Password"
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 text-white placeholder-gray-400 border border-purple-500/50 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500 transition"
-                />
-              )}
-
-              <button
-                type="submit"
-                className="mt-4 py-3 rounded-lg font-semibold bg-gradient-to-r from-purple-600 to-pink-600 hover:from-pink-600 hover:to-purple-600 transition-transform duration-300 hover:scale-105 shadow-lg shadow-pink-500/30"
-              >
-                {isLogin ? "Log In" : "Create Account"}
-              </button>
-            </form>
-
-            {/* Toggle link */}
-            <p className="text-center text-sm text-gray-400 mt-4">
-              {isLogin ? (
-                <>
-                  Don’t have an account?{" "}
-                  <button
-                    type="button"
-                    onClick={() => setIsLogin(false)}
-                    className="text-pink-400 hover:underline"
-                  >
-                    Sign Up
-                  </button>
-                </>
-              ) : (
-                <>
-                  Already have an account?{" "}
-                  <button
-                    type="button"
-                    onClick={() => setIsLogin(true)}
-                    className="text-purple-400 hover:underline"
-                  >
-                    Log In
-                  </button>
-                </>
-              )}
-            </p>
-          </div>
-        </ElectricCard>
-      </section>
-    </main>
+    <div className="container auth-layout">
+      <div className="auth-story">
+        <p className="eyebrow">A space for your style</p>
+        <h1>
+          Your next favorite look
+          <br />
+          <em className="gradient-text">starts here.</em>
+        </h1>
+        <p>
+          Create, compare, and collect looks that feel like you. Sign in to
+          explore both studios and keep your favorites together.
+        </p>
+        <div className="auth-art">
+          <Image
+            src="/editorial/beauty-still-life.webp"
+            alt="An editorial arrangement of lipstick, brushes, and eyeshadow"
+            fill
+            sizes="(max-width: 680px) 1px, 480px"
+          />
+        </div>
+        <ul className="auth-benefits">
+          <li>
+            <FiCheck aria-hidden="true" /> Makeup and wardrobe in one account
+          </li>
+          <li>
+            <FiLayers aria-hidden="true" /> Your original and your new look,
+            together
+          </li>
+          <li>
+            <FiLock aria-hidden="true" /> A private lookbook, synced to your
+            account
+          </li>
+        </ul>
+      </div>
+      <AuthForm
+        key={mode}
+        mode={mode}
+        next={next}
+        configured={!!getSupabaseConfig()}
+        initialError={
+          params.error
+            ? "This link has expired or could not be verified. Please request a new email."
+            : ""
+        }
+      />
+    </div>
   );
 }

@@ -1,94 +1,154 @@
 "use client";
-import React , { useState } from "react";
-import { Montserrat } from "next/font/google";
-import Link from "next/link";
-import Image from "next/image"
-const alata = Montserrat({
-    weight: "800",
-    subsets: ["latin"],
-    display: "swap",
-});
-export const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
 
-  const toggleHamburger = () => {
-    setIsOpen(!isOpen);
-  };
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useRef, useState } from "react";
+import { m } from "motion/react";
+import { FiMenu, FiX, FiLogOut, FiArrowUpRight } from "react-icons/fi";
+import { Brand } from "@/components/layout/Brand";
+import { LiquidGlass } from "@/components/layout/LiquidGlass";
+import { createClient } from "@/lib/supabase/client";
+
+export function Navbar({ signedIn = false }: { signedIn?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const menuRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  async function signOut() {
+    setBusy(true);
+    setError("");
+    try {
+      const { error } = await createClient().auth.signOut({ scope: "local" });
+      if (error) throw error;
+      setOpen(false);
+      router.replace("/");
+      router.refresh();
+    } catch {
+      setError("Could not sign out. Please retry.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
-    <div className="w-[90%] sm:w-[80%] mx-auto mb-[50px] py-6" >
-        <div className="relative z-20 bg-transparent">
-            <div className="px-6 md:px-12 lg:container lg:mx-auto lg:px-6 lg:py-4">
-                <div className="flex items-center justify-between">
-                    <div className="relative z-20">
-                        <div className="fixed top-0 left-0 flex items-center gap-3 z-50 bg-transparent p-4">
+    <header className="site-header">
+      <LiquidGlass />
+      <div className="container header-inner">
+        <Brand />
+        <span className="nav-edition technical" aria-hidden="true">
+          THE VIRTUAL ATELIER
+        </span>
+        <button
+          ref={menuRef}
+          type="button"
+          className="icon-button menu-button"
+          aria-expanded={open}
+          aria-controls="main-navigation"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <FiX /> : <FiMenu />}
+        </button>
+        <nav
+          id="main-navigation"
+          className="nav-links"
+          data-open={open}
+          aria-label="Main navigation"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setOpen(false);
+              menuRef.current?.focus();
+            }
+          }}
+        >
+          <LiquidGlass className="menu-glass" />
+          <Link
+            className="nav-link"
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            Home
+            {pathname === "/" && <ActiveIndicator />}
+          </Link>
+          <Link
+            className="nav-link"
+            href="/select"
+            aria-current={
+              ["/select", "/tryon", "/clothes"].includes(pathname)
+                ? "page"
+                : undefined
+            }
+            onClick={() => setOpen(false)}
+          >
+            The studios
+            {["/select", "/tryon", "/clothes"].includes(pathname) && (
+              <ActiveIndicator />
+            )}
+          </Link>
+          {signedIn ? (
+            <>
+              <Link
+                className="nav-link"
+                href="/looks"
+                aria-current={pathname === "/looks" ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                My looks
+                {pathname === "/looks" && <ActiveIndicator />}
+              </Link>
+              <button
+                type="button"
+                className="button button-secondary button-small"
+                onClick={signOut}
+                disabled={busy}
+              >
+                <FiLogOut aria-hidden="true" />
+                {busy ? "Signing out…" : "Sign out"}
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                className="nav-link"
+                href="/loginsignup"
+                aria-current={pathname === "/loginsignup" ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                Sign in
+                {pathname === "/loginsignup" && <ActiveIndicator />}
+              </Link>
+              <Link
+                className="button button-primary button-small"
+                href="/loginsignup?mode=signup"
+                onClick={() => setOpen(false)}
+              >
+                Get started <FiArrowUpRight aria-hidden="true" />
+              </Link>
+            </>
+          )}
+          {error && (
+            <span role="alert" className="text-xs text-rose-300">
+              {error}
+            </span>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+}
 
-                        <Link href="/" className="flex justify-center items-center gap-3">
-                        <Image src="/logo.png" alt="Logo" width={50} height={50} />
-                            <h2 className={`text-2xl font-bold ${alata.className}`}>
-                                <span
-                                className={`text-purple-300 font-extrabold ${alata.className}`}>
-                                Glam
-                                </span>{""}
-                                <span
-                                className={`text-purple-500 font-extrabold ${alata.className}`}>
-                                Fit
-                            </span>{" "}
-                            <span
-                                className={`text-pink-500 font-extrabold ${alata.className}`}>
-                                App
-                            </span>{" "}
-                        </h2>
-                        </Link>
-                    </div>
-                    </div>
-
-                    <div className=" fixed top-0 right-4  flex items-center justify-end">
-                        <input
-                type="checkbox"
-                name="hamburger"
-                id="hamburger"
-                className="peer"
-                hidden
-                checked={isOpen}
-                onChange={toggleHamburger}
-            />
-            <label
-                htmlFor="hamburger"
-                className="peer-checked:hamburger block relative z-20 p-6 -mr-6 cursor-pointer lg:hidden"
-            >
-                <div
-                    aria-hidden="true"
-                    className="m-auto h-0.5 w-6 rounded bg-white transition duration-300"
-                ></div>
-                <div
-                    aria-hidden="true"
-                    className="m-auto mt-2 h-0.5 w-6 rounded bg-white transition duration-300"
-                ></div>
-            </label>
-            <div
-                className={`peer-checked:translate-x-0 fixed inset-0 w-[calc(100%-4.5rem)] translate-x-[-100%]  shadow-xl transition duration-300  lg:w-auto lg:static lg:shadow-none lg:translate-x-0 ${
-                    isOpen ? "translate-x-0 -translate-y-20" : ""
-                }`}
-            >
-                <div className="flex flex-col h-full justify-between lg:items-center lg:flex-row">
-                    <ul className="px-6 pt-32 text-white space-y-8 md:px-12 lg:space-y-0 lg:flex lg:space-x-12 lg:pt-0">
-                        <li>
-                            <Link
-                            href="#"
-                            className="group relative before:absolute before:inset-x-0 before:bottom-0 before:h-2 before:origin-right before:scale-x-0 "
-                        >
-                            <span className="relative hover:text-orange-300"></span>
-                        </Link>
-                        </li>
-                    </ul>
-                </div>
-                </div>
-
-                </div>
-                </div>
-            </div>
-        </div>
-    </div>
-  )
+function ActiveIndicator() {
+  return (
+    <m.span
+      className="nav-active"
+      initial={{ scaleX: 0, opacity: 0 }}
+      animate={{ scaleX: 1, opacity: 1 }}
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      aria-hidden="true"
+    />
+  );
 }

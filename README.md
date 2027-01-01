@@ -1,265 +1,143 @@
 # GlamFit
 
-GlamFit is a virtual styling app with two AI-powered experiences:
+**Your style. Without the what-ifs.**
 
-- Makeup try-on (lipstick, blush, eyeshadow, foundation) using a local FastAPI + MediaPipe service.
-- Clothes try-on using the IDM-VTON Hugging Face Space through the Gradio client.
+A full-stack virtual styling application with a photo-first workflow, real account authentication, two AI-backed try-on studios, and a private cloud lookbook.
 
-The frontend is built with Next.js App Router and provides an interactive visual flow:
+![GlamFit landing page](docs/screenshots/home.webp)
 
-Landing -> mode selection -> try-on studio -> before/after comparison.
+## The experience
 
-## Tech Stack
+**Home → Sign in → Choose a studio → Your photo → Your style → Your look → Save / download**
 
-### Frontend
+- **Makeup studio:** upload or capture a selfie; layer lipstick, blush, eyeshadow, and foundation together in one pass, start from one-click presets (_Natural Glow_, _Classic Red_, _Evening Glam_), or pick any custom hex color and intensity.
+- **Wardrobe studio:** upload a photo, choose a curated catalog garment (resolved server-side) or upload your own garment photo with a description, and generate fresh variations with IDM-VTON.
+- **Shared workflow:** validated uploads, explicit elapsed-time progress stages, cancellation, useful errors, retry without losing choices, and **Before / Split / After** comparison with an accessible draggable divider.
+- **Real accounts:** email/password sign-up, email confirmation, sign-in, password recovery, session refresh, and protected pages/API routes with per-user rate limiting.
+- **Private lookbook:** save original/result pairs to Supabase, filter by studio (_All / Makeup / Wardrobe_), inspect saved shade/seed metadata, reopen settings directly in a studio, download with descriptive filenames, and delete with inline confirmation.
+- **Responsive interface:** dark editorial identity (`src/styles/`), consistent navigation, keyboard-accessible controls, visible focus states, and full reduced-motion support (including disabling background particles).
 
-- Next.js 15 (App Router)
-- React 19 + TypeScript
-- Tailwind CSS 4
-- Framer Motion + GSAP
-- tsParticles (snow background preset)
+## Stack
 
-### Backend / AI
+| Layer             | Technology                                                    |
+| ----------------- | ------------------------------------------------------------- |
+| Web               | Next.js 16 App Router, React 19, TypeScript                   |
+| Styling           | Tailwind CSS 4 + modular CSS stylesheets (`src/styles/`)      |
+| Identity & data   | Supabase Auth, PostgreSQL row-level security, private Storage |
+| Makeup inference  | FastAPI, MediaPipe, OpenCV, NumPy, Pillow                     |
+| Garment inference | Hugging Face IDM-VTON through the Gradio client               |
+| Verification      | ESLint, TypeScript, Vitest, Playwright, Python unittest       |
 
-- FastAPI (Python service in `ml-service/`)
-- MediaPipe Face Mesh + Selfie Segmentation
-- OpenCV + NumPy + Pillow
-- Gradio JS client (`@gradio/client`) for IDM-VTON
+## Run locally
 
-## Features
-
-### Makeup Studio
-
-- Upload photo or capture from webcam.
-- Supported makeup types:
-	- lipstick
-	- blush
-	- eyeshadow
-	- foundation
-- Color palette and intensity slider.
-- Before/After toggle.
-- Save and revisit previous looks (localStorage).
-
-### Clothes Studio
-
-- Browse a curated dress catalog from `public/dresses/`.
-- Upload person image and run virtual garment transfer.
-- Uses Hugging Face IDM-VTON (`yisol/IDM-VTON`).
-- Before/After view with processing state feedback.
-
-## Project Structure
-
-```text
-glamfit/
-|- src/
-|  |- app/
-|  |  |- page.tsx                      # Landing page
-|  |  |- (select)/select/page.tsx      # Mode selection
-|  |  |- (tryon)/tryon/page.tsx        # Makeup flow page
-|  |  |- (clothes)/clothes/page.tsx    # Clothes flow page
-|  |  |- (loginsignup)/loginsignup/page.tsx
-|  |  |- api/
-|  |  |  |- makeup/route.ts            # Proxy to ml-service /process/makeup
-|  |  |  |- clothes/route.ts           # Gradio IDM-VTON inference route
-|  |
-|  |- components/
-|  |  |- tryon/TryOnStudio.tsx
-|  |  |- clothes/ClothesStudio.tsx
-|  |  |- backgrounds/snowbackground.tsx
-|  |  |- segments/...
-|  |  |- UI/...
-|
-|- public/
-|  |- dresses/                         # Garment assets
-|  |- accessories/
-|
-|- ml-service/
-|  |- app.py                           # FastAPI + makeup processing pipeline
-|  |- requirements.txt
-|  |- README.md
-|
-|- package.json
-|- next.config.ts
-```
-
-## How It Works
-
-### Makeup Flow
-
-1. Browser sends a multipart form to `POST /api/makeup`.
-2. Next.js route forwards request to `POST /process/makeup` in the FastAPI service.
-3. MediaPipe detects facial landmarks.
-4. Selected makeup algorithm applies soft masks and color blending.
-5. Service returns base64 image URL.
-6. Frontend renders before/after preview.
-
-### Clothes Flow
-
-1. Browser sends person image + selected dress to `POST /api/clothes`.
-2. Next.js route connects to Gradio Space `yisol/IDM-VTON`.
-3. Inference runs remotely and returns generated output image URL.
-4. Frontend displays result with comparison toggle.
-
-## Setup
-
-### 1. Prerequisites
-
-- Node.js 18+ (recommended 20+)
-- npm
-- Python 3.10 or 3.11
-- Windows users: optional helper script `install-pyenv-win.ps1`
-
-### 2. Install frontend dependencies
+Use **Node.js 24** and **Python 3.11**.
 
 ```bash
 npm install
 ```
 
-### 3. Install ML service dependencies
-
-```bash
-py -m pip install -r ml-service/requirements.txt
-```
-
-### 4. Configure environment variables (optional but recommended)
-
-Create `.env.local` in project root:
-
-```env
-ML_SERVICE_URL=http://localhost:8000
-HUGGINGFACE_TOKEN=hf_xxxxxxxxxxxxxxxxxxxxx
-```
-
-Notes:
-
-- `ML_SERVICE_URL` defaults to `http://localhost:8000` if omitted.
-- `HUGGINGFACE_TOKEN` is optional for public access but recommended for stability/rate limits.
-
-### 5. Run the app
-
-Run both frontend and ML backend together:
-
-```bash
-npm run dev:all
-```
-
-Or run separately:
+Follow **[docs/SETUP.md](docs/SETUP.md)** to connect Supabase, run the SQL migration, configure email redirects, and install the Python dependencies. Merge `.env.example` into your local configuration if `.env.local` already exists.
 
 ```bash
 npm run dev
-npm run dev:ml
 ```
 
-### 6. Open in browser
+- Website: <http://localhost:3000>
+- Image service: <http://127.0.0.1:8000/health>
 
-- Frontend: http://localhost:3000
-- ML service health check: http://localhost:8000/health
+`npm run dev` (also `npm run dev:all`) starts the website and the local makeup service together. It reuses a running service and skips local Python startup for an external `ML_SERVICE_URL`. Use `npm run dev:web` or `npm run dev:ml` to run either part separately.
 
-## Available Scripts
+The homepage renders without Supabase settings. Studios require a real session; the sign-in page displays setup guidance until the project is connected.
 
-In `package.json`:
+## Architecture
 
-- `npm run dev` -> Next.js dev server
-- `npm run dev:ml` -> FastAPI service with reload
-- `npm run dev:all` -> run both concurrently
-- `npm run build` -> production build
-- `npm run start` -> start production server
-- `npm run lint` -> ESLint checks
+```mermaid
+flowchart LR
+  Browser[React studio / lookbook] --> Auth[Supabase Auth]
+  Browser --> Next[Authenticated + Rate-Limited Next.js API routes]
+  Next --> Makeup[FastAPI + MediaPipe]
+  Next --> Garments[Gradio + IDM-VTON]
+  Browser --> DB[(Supabase PostgreSQL / RLS)]
+  Browser --> Storage[Private Supabase Storage]
+```
 
-## API Reference
+```text
+src/
+  app/
+    (workspace)/        Protected studio selection, makeup, wardrobe, lookbook
+    (loginsignup)/      Account forms
+    auth/               Email confirmation and PKCE callbacks
+    api/                Authenticated, rate-limited inference adapters
+  components/
+    auth/               Sign-in, registration, recovery form
+    studio/             Shared upload, multi-layer/garment controls, split comparison, result UI
+    looks/              Saved-look cards with metadata, reopen links, and delete confirmation
+    layout/             Brand, Footer, LiquidGlass
+    segments/           Site navigation
+  hooks/                Studio orchestration and camera lifecycle
+  lib/
+    auth/               Verified server identity and safe redirect destinations
+    supabase/           Browser/server clients and database types
+    studio/             Types, catalog, presets, state transitions, image helpers, API client
+    looks/              Cloud save/delete operations
+    server/             Bounded remote inference/image helpers and per-user rate limiter
+  styles/               Modular CSS (base, landing, auth, studio, responsive)
+  proxy.ts              Cookie refresh and early route protection
+supabase/migrations/    Lookbook schema, RLS, private bucket policies
+ml-service/             Face detection, EXIF transpose, and multi-layer makeup processing
+tests/                  Unit/API tests and isolated desktop/mobile browser flows
+docs/                   Setup, architecture decisions, portfolio presentation
+```
 
-### Frontend Routes
+See **[architecture decisions](docs/ARCHITECTURE.md)**
 
-#### `POST /api/makeup`
+## Checks
 
-Form fields:
+```bash
+npm run check             # Lint, generated route types, typecheck, unit/API tests
+npm run format:check      # Prettier formatting check
+npm run build             # Production build
+npx playwright install chromium
+npm run test:e2e          # Desktop and mobile browser flows
+```
 
-- `image` (file)
-- `makeup_type` (`lipstick` | `blush` | `eyeshadow` | `foundation`)
-- `color` (hex, e.g. `#e91e8c`)
-- `intensity` (0.0 to 1.0)
+Python checks on Windows:
 
-Returns:
+```powershell
+venv\Scripts\python.exe -m pip install -r ml-service/requirements-dev.txt
+venv\Scripts\python.exe -m unittest discover -s ml-service/tests
+```
+
+Browser tests use an isolated local Supabase Auth/PostgREST/Storage fixture and mock generated images by default. With the Python dependencies installed, set `E2E_LOCAL_MAKEUP=1` before running `npm run test:e2e` to test `npm run dev` with real makeup processing on a bundled portrait. This uses a separate local service on port 54330.
+
+Unit/API tests cover authorization, rate limiting, validation, multi-layer composition, server-side catalog resolution, failure handling, state transitions, and remote-image restrictions. Live email delivery, Supabase RLS policies, persistence, and public model availability require configured services; the local fixture does not verify those services.
+
+## Inference API
+
+Both endpoints require a verified session, enforce per-user sliding-window rate limits (configurable via `RATE_LIMIT_MAKEUP_MAX` and `RATE_LIMIT_CLOTHES_MAX`), and return:
 
 ```json
-{
-	"success": true,
-	"makeup_type": "lipstick",
-	"result_image": "data:image/jpeg;base64,..."
-}
+{ "success": true, "result_image": "data:image/jpeg;base64,..." }
 ```
 
-#### `POST /api/clothes`
+Failures return `{ "error": "Actionable message" }` with an appropriate HTTP status (`400`, `401`, `413`, `422`, `429`, `502`, `503`, `504`).
 
-Form fields:
+| Endpoint            | Multipart fields                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `POST /api/makeup`  | `image`, `makeup_type`, `color`, `intensity`, optional `layers` (JSON array of 1–4 unique effects)           |
+| `POST /api/clothes` | `person_image`, optional `seed`, plus either `garment_id` (catalog) or `cloth_image` + `garment_description` |
 
-- `person_image` (file)
-- `cloth_image` (file)
-- `garment_description` (string)
+Images are limited to 5 MB, JPG/PNG/WebP. The browser normalizes photos to JPEG with a maximum dimension of 1600px, and the Python service applies EXIF orientation transposition defensively. Makeup requests time out after 35 seconds; wardrobe requests after 110 seconds. Cancel stops waiting for a result; remote providers may continue an already-started inference.
 
-Returns:
+## Current boundaries
 
-```json
-{
-	"result_url": "https://..."
-}
-```
+- A generated preview is an approximation and does not promise exact real-world color or garment fit.
+- The public Hugging Face Space can sleep, queue, throttle, or become unavailable; synchronous 110s wardrobe calls require a host that allows long Node runtimes (or moving to an external durable job queue for serverless free tiers).
+- Built-in rate limiting uses per-process memory; for multi-instance production deployments, swap `src/lib/server/rate-limit.ts` to a shared store (e.g., Redis).
+- Saved looks require the Supabase migration and Storage policies. Draft photos stay in memory and are cleared on navigation/reload until explicitly saved.
 
-### ML Service Route
+## Credits
 
-#### `GET /health`
-
-Returns service status/version.
-
-#### `POST /process/makeup`
-
-Same form contract as `POST /api/makeup`.
-
-## Important Notes
-
-- Makeup inference is local and requires the Python service running.
-- Clothes inference is remote and depends on Hugging Face Space availability.
-- CORS in `ml-service/app.py` currently allows `http://localhost:3000`.
-- Uploaded images over 5 MB are rejected by the makeup endpoint.
-- Next server action body size is increased to 10 MB in `next.config.ts`.
-
-## Troubleshooting
-
-### Makeup request fails with connection error
-
-- Confirm FastAPI is running on port 8000.
-- Check `ML_SERVICE_URL` in `.env.local`.
-- Open `http://localhost:8000/health` in browser.
-
-### "No face detected" from ML service
-
-- Use a clear, frontal, well-lit face photo.
-- Avoid heavy occlusions (hands, masks, sunglasses).
-
-### Clothes try-on takes long or fails
-
-- This path calls a remote model and can take 30-60 seconds.
-- Add a valid `HUGGINGFACE_TOKEN` to improve reliability.
-- Verify selected dress assets exist under `public/dresses/`.
-
-### Module install issues on Windows
-
-- Ensure Python version is compatible with MediaPipe.
-- Use a fresh venv if dependency resolution fails.
-
-## Current Limitations
-
-- Login/Signup UI is present but not connected to a real auth backend.
-- Garment catalog is static (local image set).
-- Saved makeup looks are browser-local only.
-
-## Future Improvements
-
-- Add persistent user accounts and cloud-synced saved looks.
-- Add accessory overlays and outfit recommendations.
-- Add request queue/progress updates for remote clothes inference.
-- Add automated tests for API contracts and UI flows.
-
----
-
-For backend-specific details, see `ml-service/README.md`.
+- [IDM-VTON](https://github.com/yisol/IDM-VTON), Choi et al., 2024: garment inference through [yisol/IDM-VTON](https://huggingface.co/spaces/yisol/IDM-VTON).
+- [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide): face landmarks and segmentation.
+- Supabase, Next.js, React, FastAPI, and the open-source libraries listed in the dependency manifests.
