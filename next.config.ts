@@ -1,13 +1,9 @@
-const nextConfig = {
-  experimental: {
-    serverActions: {
-      bodySizeLimit: "10mb",
-    },
-  },
-  // Increase API route timeout to 120 seconds
-  serverRuntimeConfig: {
-    maxDuration: 120,
-  },
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  distDir: process.env.NEXT_BUILD_DIR || ".next",
+  turbopack: { root: __dirname },
+  experimental: { proxyClientMaxBodySize: "12mb" },
 };
 
 export default nextConfig;

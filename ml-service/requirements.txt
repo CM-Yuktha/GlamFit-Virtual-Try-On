@@ -5,3 +5,5 @@ opencv-python-headless==4.10.0.84
 numpy==1.26.4
 pillow==10.3.0
 python-multipart==0.0.9
+# Supports `uvicorn --env-file ../.env.local` when running Uvicorn directly.
+python-dotenv==1.0.1

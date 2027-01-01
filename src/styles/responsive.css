@@ -1,0 +1,874 @@
+@media (max-width: 1100px) {
+  .container {
+    width: calc(100% - 64px);
+  }
+  .header-inner {
+    width: calc(100% - 40px);
+  }
+  .nav-edition {
+    display: none;
+  }
+  .hero {
+    gap: 35px;
+    padding-block: 66px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 6vw, 68px);
+  }
+  .hero-art {
+    height: 510px;
+  }
+  .showcase {
+    left: 25px;
+    right: 4px;
+  }
+  .showcase-image {
+    top: 45px;
+    bottom: 100px;
+  }
+  .showcase-bottom {
+    left: 22px;
+    bottom: 40px;
+  }
+  .showcase-bottom p {
+    font-size: 24px;
+  }
+  .beauty-inset {
+    width: 112px;
+    right: -9px;
+    left: auto;
+    top: 34px;
+    bottom: auto;
+  }
+  .showcase-coordinate {
+    display: none;
+  }
+  .palette-float {
+    width: 178px;
+    padding: 15px;
+    right: 0;
+    bottom: -5px;
+  }
+  .palette-dots {
+    gap: 10px;
+  }
+  .palette-dots span {
+    width: 27px;
+    height: 27px;
+  }
+  .hero .button-row {
+    gap: 10px;
+  }
+  .hero .button {
+    padding-inline: 14px;
+    font-size: 11px;
+  }
+  .mode-card {
+    min-height: 500px;
+  }
+  .mode-content {
+    padding: 24px;
+  }
+  .mode-topline {
+    padding: 22px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .steps-overview {
+    gap: 25px;
+  }
+  .step-illustration {
+    right: 0;
+    transform: scale(0.85);
+    transform-origin: right center;
+  }
+  .overview-number {
+    font-size: 95px;
+  }
+  .auth-layout {
+    gap: 50px;
+  }
+  .studio-grid {
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .panel {
+    padding: 24px;
+  }
+  .garment-grid {
+    gap: 8px;
+  }
+  .garment-image {
+    margin: 8px;
+  }
+  .garment-name {
+    padding-inline: 8px;
+  }
+  .studio-actions {
+    gap: 8px;
+  }
+  .studio-actions .button {
+    padding-inline: 14px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    gap: 26px;
+  }
+  .hero h1 {
+    font-size: 47px;
+    letter-spacing: -2.5px;
+  }
+  .hero-emphasis {
+    letter-spacing: -3px;
+  }
+  .hero-copy {
+    font-size: 13px;
+  }
+  .hero-note {
+    font-size: 9px;
+  }
+  .hero-art {
+    height: 480px;
+  }
+  .hero-art-label {
+    margin-left: 20px;
+    margin-right: 0;
+    font-size: 7px;
+  }
+  .showcase {
+    left: 14px;
+    right: 0;
+  }
+  .showcase-image {
+    left: 4%;
+    right: 4%;
+  }
+  .showcase-word {
+    font-size: 60px;
+  }
+  .showcase-coordinate {
+    right: 12px;
+    font-size: 7px;
+  }
+  .beauty-inset {
+    width: 100px;
+    right: -6px;
+    left: auto;
+    top: 24px;
+    bottom: auto;
+  }
+  .showcase-bottom {
+    max-width: 130px;
+  }
+  .palette-float {
+    width: 153px;
+    right: -4px;
+    bottom: -12px;
+    padding: 12px;
+  }
+  .palette-dots {
+    gap: 8px;
+  }
+  .palette-dots span {
+    width: 24px;
+    height: 24px;
+  }
+  .palette-heading .technical {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+  .palette-float p {
+    font-size: 15px;
+  }
+  .feature-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    font-size: 10px;
+  }
+  .section {
+    padding-block: 70px;
+  }
+  .story-section {
+    padding-top: 0;
+  }
+  .section-heading {
+    gap: 24px;
+    align-items: start;
+  }
+  .section-heading > p {
+    max-width: 230px;
+    font-size: 11px;
+  }
+  .section-heading h2 {
+    font-size: 33px;
+  }
+  .section-heading h2 em {
+    display: block;
+  }
+  .mode-grid {
+    gap: 20px;
+  }
+  .mode-card {
+    min-height: 500px;
+  }
+  .mode-card h3 {
+    font-size: 30px;
+  }
+  .mode-content {
+    padding: 22px;
+  }
+  .mode-topline {
+    padding: 18px;
+  }
+  .mode-topline > span:last-child {
+    max-width: 100px;
+    text-align: right;
+  }
+  .mode-kicker {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .mode-detail {
+    font-size: 7px;
+  }
+  .mode-meta {
+    font-size: 11px;
+  }
+  .mode-content > p:not(.mode-kicker) {
+    font-size: 11px;
+  }
+  .wardrobe-word {
+    font-size: 56px;
+  }
+  .garment-front {
+    height: 280px;
+    left: 40%;
+    width: 50%;
+  }
+  .garment-back {
+    left: 13%;
+    width: 45%;
+  }
+  .story-marker {
+    font-size: 8px;
+  }
+  .step-illustration {
+    transform: scale(0.7);
+    top: 60px;
+    right: -5px;
+  }
+  .step-artwork {
+    height: 200px;
+  }
+  .overview-step h3 {
+    font-size: 16px;
+  }
+  .overview-step p {
+    font-size: 11px;
+  }
+  .auth-layout {
+    gap: 30px;
+  }
+  .auth-panel {
+    padding: 26px;
+  }
+  .auth-story h1 {
+    font-size: 44px;
+  }
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .studio-photo-column {
+    position: static;
+  }
+  .studio-grid .photo-frame {
+    max-height: 540px;
+    aspect-ratio: 5 / 4;
+  }
+  .studio-grid .controls-panel {
+    padding: 28px;
+  }
+  .garment-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .garment-image {
+    aspect-ratio: 1.2;
+    margin: 12px;
+  }
+  .studio-badge {
+    display: none;
+  }
+  .looks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .looks-grid .panel {
+    padding: 16px;
+  }
+  .footer-inner > .technical {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+  .site-header {
+    width: calc(100% - 24px);
+    top: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+  }
+  .header-inner {
+    width: calc(100% - 28px);
+    min-height: 62px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 32px;
+    font-size: 17px;
+  }
+  .icon-button.menu-button {
+    display: grid;
+    border-color: transparent;
+    background: transparent;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    padding: 18px;
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .nav-links[data-open="true"] {
+    display: flex;
+  }
+  .menu-glass {
+    display: block;
+  }
+  .menu-glass::before,
+  .menu-glass[data-refractive="true"]::before {
+    background: #100e16f5;
+  }
+  .nav-link {
+    padding: 13px 12px;
+    font-size: 13px;
+  }
+  .nav-active {
+    left: 12px;
+    right: auto;
+    width: 24px;
+    bottom: 6px;
+  }
+  .nav-links > .button {
+    margin-top: 4px;
+    min-height: 46px;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+    padding-block: 50px 40px;
+  }
+  .hero h1 {
+    font-size: clamp(49px, 12vw, 76px);
+    letter-spacing: -2.8px;
+    margin-block: 24px;
+  }
+  .hero-emphasis {
+    font-size: 1.4em;
+    letter-spacing: -3.5px;
+  }
+  .hero-copy {
+    max-width: 380px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+  .hero .button {
+    font-size: 11px;
+    padding-inline: 15px;
+  }
+  .hero .button-row {
+    gap: 12px;
+    margin-top: 25px;
+  }
+  .hero-note {
+    font-size: 9px;
+    margin-top: 18px;
+  }
+  .hero-art {
+    height: 500px;
+    width: 100%;
+    max-width: 430px;
+    margin-inline: auto;
+  }
+  .hero-art-label {
+    font-size: 8px;
+    margin-inline: 24px 8px;
+  }
+  .showcase {
+    inset: 28px 10px 35px 24px;
+  }
+  .showcase-word {
+    font-size: 76px;
+    top: 12px;
+  }
+  .showcase-image {
+    top: 35px;
+    bottom: 95px;
+    left: 12%;
+    right: 12%;
+  }
+  .showcase-bottom {
+    bottom: 40px;
+    left: 25px;
+  }
+  .showcase-coordinate {
+    font-size: 7px;
+  }
+  .beauty-inset {
+    right: -4px;
+    left: auto;
+    top: 18px;
+    bottom: auto;
+    width: 104px;
+  }
+  .palette-float {
+    width: 150px;
+    padding: 14px;
+    right: -4px;
+    bottom: -6px;
+  }
+  .palette-heading .technical {
+    font-size: 8px;
+  }
+  .palette-dots {
+    gap: 12px;
+  }
+  .palette-dots span {
+    width: 26px;
+    height: 26px;
+  }
+  .palette-float p {
+    font-size: 16px;
+  }
+  .feature-strip {
+    gap: 18px 12px;
+    font-size: 9px;
+    padding-block: 22px;
+  }
+  .feature-strip span {
+    gap: 8px;
+  }
+  .feature-strip svg {
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .section {
+    padding-block: 60px;
+  }
+  .section-heading {
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .section-heading h2 {
+    font-size: clamp(30px, 8vw, 42px);
+    margin-top: 14px;
+  }
+  .section-heading h2 em {
+    display: inline;
+  }
+  .section-heading > p {
+    max-width: 330px;
+    font-size: 12px;
+  }
+  .mode-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .mode-card {
+    min-height: 485px;
+  }
+  .mode-card h3 {
+    font-size: 36px;
+  }
+  .mode-content {
+    padding: 25px;
+  }
+  .mode-content > p:not(.mode-kicker) {
+    font-size: 12px;
+  }
+  .mode-topline {
+    padding: 20px 24px;
+    font-size: 8px;
+  }
+  .mode-topline > span:last-child {
+    max-width: none;
+  }
+  .mode-detail {
+    font-size: 8px;
+  }
+  .mode-meta {
+    font-size: 12px;
+  }
+  .mode-kicker {
+    font-size: 8px;
+    letter-spacing: 1.6px;
+  }
+  .garment-front {
+    width: 42%;
+    left: 43%;
+    height: 300px;
+  }
+  .garment-back {
+    width: 39%;
+    left: 20%;
+  }
+  .story-section {
+    padding-top: 0;
+  }
+  .story-marker {
+    display: none;
+  }
+  .steps-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .overview-step {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 22px;
+  }
+  .step-artwork {
+    height: 190px;
+    overflow: visible;
+  }
+  .overview-number {
+    top: -18px;
+    font-size: 80px;
+  }
+  .step-illustration {
+    transform: scale(0.59);
+    top: 50px;
+    right: -8px;
+  }
+  .step-story {
+    padding-top: 0;
+  }
+  .overview-step h3 {
+    font-size: 18px;
+    margin-top: 10px;
+  }
+  .overview-step p {
+    font-size: 12px;
+  }
+  .page-section {
+    padding-block: 38px 56px;
+  }
+  .page-heading h1 {
+    font-size: 40px;
+    letter-spacing: -1.4px;
+  }
+  .page-heading > p:last-child {
+    font-size: 13px;
+  }
+  .back-link {
+    margin-bottom: 18px;
+  }
+  .panel,
+  .upload-panel {
+    padding: 22px;
+  }
+  .panel h2 {
+    font-size: 21px;
+  }
+  .panel-copy {
+    font-size: 12px;
+  }
+  .auth-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding-block: 40px 55px;
+  }
+  .auth-story h1 {
+    font-size: 42px;
+    margin-block: 20px;
+  }
+  .auth-art {
+    display: none;
+  }
+  .auth-benefits {
+    gap: 12px;
+    font-size: 10px;
+    margin-top: 22px;
+  }
+  .auth-panel {
+    padding: 25px;
+  }
+  .auth-panel > h2 {
+    font-size: 34px;
+  }
+  .stepper {
+    margin-bottom: 24px;
+  }
+  .step-button {
+    justify-content: center;
+    padding: 14px 6px;
+    gap: 7px;
+    font-size: 10px;
+  }
+  .step-number {
+    width: 23px;
+    height: 23px;
+    font-size: 9px;
+  }
+  .studio-heading {
+    margin-bottom: 25px;
+  }
+  .studio-grid {
+    gap: 20px;
+  }
+  .studio-grid .photo-frame {
+    aspect-ratio: 4 / 5;
+    max-height: 460px;
+  }
+  .studio-grid .controls-panel {
+    padding: 22px;
+  }
+  .studio-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-inline: -22px;
+    margin-bottom: -22px;
+    padding: 16px 22px max(16px, env(safe-area-inset-bottom));
+    background: var(--panel);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .studio-actions .button-primary {
+    flex-grow: 1;
+  }
+  .upload-panel > h2 {
+    font-size: 29px;
+  }
+  .dropzone {
+    min-height: 230px;
+    padding: 34px 17px;
+  }
+  .dropzone strong {
+    font-size: 13px;
+  }
+  .dropzone small {
+    font-size: 9px;
+  }
+  .upload-tips {
+    font-size: 10px;
+  }
+  .swatches {
+    gap: 8px;
+  }
+  .swatch-button {
+    font-size: 10px;
+  }
+  .garment-grid {
+    gap: 10px;
+  }
+  .garment-image {
+    margin: 8px;
+    aspect-ratio: 0.9;
+  }
+  .garment-name {
+    font-size: 10px;
+  }
+  .processing {
+    padding: 36px 22px;
+  }
+  .processing-editor .processing {
+    padding: 32px 22px;
+  }
+  .comparison-toolbar > .technical {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .looks-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .look-card .photo-frame {
+    max-height: 440px;
+  }
+  .look-card .segment {
+    min-height: 44px;
+  }
+  .look-card h2 {
+    font-size: 28px;
+  }
+  .footer-invitation {
+    flex-direction: column;
+    align-items: start;
+    gap: 25px;
+    padding-block: 40px;
+  }
+  .footer-headline {
+    font-size: 30px;
+  }
+  .footer-cta {
+    font-size: 12px;
+    gap: 38px;
+  }
+  .footer-inner {
+    gap: 16px;
+    padding-block: 24px;
+  }
+  .footer-inner > p {
+    flex-basis: calc(100% - 145px);
+    font-size: 9px;
+    margin-right: 0;
+  }
+  .footer-inner > a:not(.brand) {
+    margin-left: 0;
+  }
+}
+@media (max-width: 370px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+  .hero h1 {
+    font-size: 45px;
+  }
+  .hero .button-row {
+    gap: 6px;
+  }
+  .hero .button {
+    padding-inline: 12px;
+    font-size: 10px;
+  }
+  .hero-art {
+    height: 455px;
+  }
+  .showcase-word {
+    font-size: 65px;
+  }
+  .palette-float {
+    width: 153px;
+    padding: 13px;
+  }
+  .palette-dots {
+    gap: 8px;
+  }
+  .palette-dots span {
+    width: 24px;
+    height: 24px;
+  }
+  .beauty-inset {
+    width: 100px;
+  }
+  .mode-topline {
+    font-size: 7px;
+  }
+  .mode-content {
+    padding: 22px;
+  }
+  .mode-card h3 {
+    font-size: 31px;
+  }
+  .mode-detail {
+    font-size: 7px;
+  }
+  .feature-strip {
+    font-size: 8px;
+  }
+  .step-button {
+    gap: 5px;
+    font-size: 9px;
+  }
+  .step-number {
+    width: 20px;
+    height: 20px;
+  }
+  .segment {
+    padding-inline: 10px;
+    font-size: 10px;
+  }
+  .garment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  #tsparticles {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .mode-card:hover .mode-photo,
+  .garment-button:hover img {
+    transform: none;
+  }
+  .liquid-glass[data-refractive="true"]::before {
+    background: #0f0e14eb;
+    backdrop-filter: blur(16px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass::before,
+  .liquid-glass[data-refractive="true"]::before {
+    background: var(--plum);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .liquid-glass::before,
+  .liquid-glass[data-refractive="true"]::before {
+    background: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .liquid-glass::after,
+  .mode-card,
+  .button,
+  .swatch-button,
+  .segment {
+    border: 1px solid CanvasText;
+  }
+  .swatch-color {
+    forced-color-adjust: none;
+  }
+  .gradient-text {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+  }
+  .nav-active {
+    background: Highlight;
+  }
+  .showcase-word,
+  .site-atmosphere {
+    display: none;
+  }
+}
