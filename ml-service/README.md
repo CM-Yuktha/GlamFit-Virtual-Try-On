@@ -126,7 +126,7 @@ Dependencies are listed in `requirements.txt`:
 - fastapi
 - uvicorn
 - mediapipe
-- opencv-python-headless
+- opencv-contrib-python
 - numpy
 - pillow
 - python-multipart

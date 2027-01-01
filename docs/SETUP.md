@@ -54,7 +54,7 @@ For a public portfolio demo, configure your own SMTP provider in Supabase so vis
 
 ## 3. Install the makeup service
 
-MediaPipe is pinned to the existing solution API and expects **Python 3.10/3.11**, not the latest Python release.
+MediaPipe is pinned to **0.10.21**, the last release that provides the legacy solution API used by GlamFit, and is tested on **Python 3.11**.
 
 Windows PowerShell, from the project folder:
 
